@@ -1,0 +1,169 @@
+/* Element styles first, close to the browser defaults, and a few classes for what HTML has no element for. */
+
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #222;
+  background: #fff;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+header a:first-child:not(.button) {
+  font-weight: bold;
+  color: inherit;
+  text-decoration: none;
+}
+
+a {
+  color: #0645ad;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+/* Buttons change data. Links go to another page, except "New task", the main action, which looks like a button. */
+button,
+.button {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background: #f4f4f4;
+  color: #222;
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  color: #888;
+  cursor: wait;
+}
+
+label {
+  display: block;
+  margin-top: 1rem;
+}
+
+input,
+textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+/* Stays at the bottom of the window, so the log is in view while you delete or scroll. */
+footer {
+  position: sticky;
+  bottom: 0;
+  margin-top: 2rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid #ddd;
+  background: #fff;
+}
+
+.log {
+  max-height: 35vh;
+  overflow-y: auto;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+th,
+td {
+  padding: 0.15rem 1.5rem 0.15rem 0;
+  text-align: left;
+}
+
+.tasks {
+  list-style: none;
+  padding: 0;
+}
+
+.tasks li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.tasks p {
+  margin: 0.25rem 0;
+}
+
+.tasks a,
+.tasks button {
+  margin-left: 0.75rem;
+}
+
+/* Where each part runs. Blue: server component. Orange: client component. */
+.server,
+.client {
+  padding: 0.5rem 0.75rem;
+  margin: 0.5rem 0;
+  border-radius: 4px;
+}
+
+.server > :first-child,
+.client > :first-child {
+  margin-top: 0;
+}
+
+.server > :last-child,
+.client > :last-child {
+  margin-bottom: 0;
+}
+
+.server {
+  background: #eaf2fb;
+  border: 1px solid #9ec2e6;
+}
+
+.client {
+  background: #fdf0e1;
+  border: 1px solid #ebb57c;
+}
+
+.legend .server,
+.legend .client {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.legend .server {
+  color: #1f5a99;
+}
+
+.legend .client {
+  color: #a65408;
+}
+
+.note {
+  color: #666;
+  font-size: 0.875rem;
+}
+
+.success {
+  color: #1a7f37;
+}
+
+.error {
+  color: #c62828;
+}
